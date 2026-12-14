@@ -424,6 +424,8 @@ api/views.py:116 code.unsafe-deserialization
 web/app.js:113 code.xss-inner-html
 web/app.js:117 code.weak-cipher
 api/index.php:27 code.unsafe-deserialization
+api/index.php:28 code.ssrf
+api/index.php:29 code.ssrf
 api/users_controller.rb:13 code.eval
 api/users_controller.rb:14 code.eval
 api/users_controller.rb:15 code.jwt-none
