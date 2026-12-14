@@ -430,6 +430,17 @@ pub static RULES: &[Rule] = &[
         "A value is marked as safe HTML, so Rails will not escape it (XSS if it holds user input).",
         "Let Rails escape it, or sanitize it with the sanitize helper."
     ),
+    // Razor (`.cshtml`, `.razor`): `Html.Raw` writes its argument without HTML encoding.
+    // A string literal (`Html.Raw("&nbsp;")`, also `@"..."`) is fixed markup and stays quiet.
+    rule!(
+        "code.xss-raw-html",
+        Medium,
+        cs,
+        r#"\bHtml\.Raw\s*\(\s*(?:[^"'\s)@]|@[^"])"#,
+        None,
+        "A value is written with Html.Raw, so Razor will not encode it (XSS if it holds user input).",
+        "Let Razor encode it (`@Model.Value`), or sanitize the HTML with an allow-list sanitizer first."
+    ),
     rule!(
         "code.eval",
         High,

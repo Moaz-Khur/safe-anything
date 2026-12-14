@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Code: `code.xss-raw-html` now has a Razor entry: `Html.Raw(...)` with anything but a string literal
+  in `.cshtml` and `.razor` views (#573 by @Moaz-Khur).
 - Code: `code.weak-cipher` now also reports crypto-js `CryptoJS.DES`, `CryptoJS.TripleDES`,
   `CryptoJS.RC4` and `CryptoJS.mode.ECB` (#588 by @Moaz-Khur).
 - Code: `code.unsafe-deserialization` now also reports `pandas.read_pickle`, `joblib.load`, and
