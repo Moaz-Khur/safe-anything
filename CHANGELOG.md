@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Code: `code.weak-cipher` now also reports crypto-js `CryptoJS.DES`, `CryptoJS.TripleDES`,
+  `CryptoJS.RC4` and `CryptoJS.mode.ECB` (#588 by @Moaz-Khur).
 - MCP: `initialize` answers with a protocol version the server supports (`2025-06-18`,
   `2025-03-26` or `2024-11-05`) instead of echoing back whatever the client sent; an unknown
   or missing version gets `2025-06-18` (#492 by @anhnt256).
