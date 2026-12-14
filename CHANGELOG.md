@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Code: `code.open-redirect` now also reports Fastify's `reply.redirect(request.query...)` and Koa's
+  `ctx.redirect(ctx.query...)` / `ctx.request.query` / `ctx.request.body` (#581 by @Moaz-Khur).
 - Code: `code.weak-cipher` now also reports crypto-js `CryptoJS.DES`, `CryptoJS.TripleDES`,
   `CryptoJS.RC4` and `CryptoJS.mode.ECB` (#588 by @Moaz-Khur).
 - Code: `code.unsafe-deserialization` now also reports `pandas.read_pickle`, `joblib.load`, and
