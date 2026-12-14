@@ -148,6 +148,7 @@ api/random_tokens.py:7 code.insecure-random
 api/random_tokens.py:8 code.insecure-random
 api/random_tokens.py:9 code.insecure-random
 api/random_tokens.py:14 code.insecure-random
+api/random_tokens.py:16 code.insecure-random
 api/redirect_frameworks.py:2 code.open-redirect
 api/redirect_frameworks.py:5 code.open-redirect
 api/redirect_frameworks.py:8 code.open-redirect
