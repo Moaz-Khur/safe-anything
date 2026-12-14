@@ -1362,7 +1362,7 @@ pub static RULES: &[Rule] = &[
         "code.debug-enabled",
         Medium,
         py,
-        r"\.run\([^)]*\bdebug\s*=\s*True",
+        r"\.run\([^)]*\bdebug\s*=\s*True|\brun_simple\s*\([^)]*\buse_debugger\s*=\s*True\b|\bDebuggedApplication\s*\((?:[^)]*\bevalex\s*=\s*True\b|[^,()]*,\s*True\b)",
         None,
         "The app runs in debug mode; the debugger can run code and leaks internals.",
         "Turn debug off outside local development (read it from the environment)."
