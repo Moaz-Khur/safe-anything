@@ -4,6 +4,9 @@
 
 - Code: `code.ssrf` now also reports a PHP request value set as cURL's `CURLOPT_URL`, through
   `curl_setopt` or `curl_setopt_array` (#572 by @Moaz-Khur).
+- Code: `code.sql-grant-all` now also reports SQL Server logins added to the `sysadmin` server
+  role, through `ALTER SERVER ROLE sysadmin ADD MEMBER` or `sp_addsrvrolemember`, which grants
+  every privilege on the server. Other server roles and `DROP MEMBER` stay quiet (#601 by @jay23606).
 - Code: `code.weak-cipher` now also reports crypto-js `CryptoJS.DES`, `CryptoJS.TripleDES`,
   `CryptoJS.RC4` and `CryptoJS.mode.ECB` (#588 by @Moaz-Khur).
 - Code: `code.unsafe-deserialization` now also reports `pandas.read_pickle`, `joblib.load`, and
