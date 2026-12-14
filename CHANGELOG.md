@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Agent: `agent.sensitive-file-access` now also reports Windows home paths: `%USERPROFILE%\`,
+  `$env:USERPROFILE\` and `~\` followed by a known credential file, with `\` between folders
+  (`%USERPROFILE%\.aws\credentials`, `~\.docker\config.json`) (#596 by @Moaz-Khur).
 - Code: `code.open-redirect` now also reports Fastify's `reply.redirect(request.query...)` and Koa's
   `ctx.redirect(ctx.query...)` / `ctx.request.query` / `ctx.request.body` (#581 by @Moaz-Khur).
 - Code: `code.unsafe-deserialization` now also reports Jackson's `enableDefaultTyping()` and
