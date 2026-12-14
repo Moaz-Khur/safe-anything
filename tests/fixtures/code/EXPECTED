@@ -488,3 +488,5 @@ api/views.py:110 code.ssrf
 api/views.py:111 code.ssrf
 api/views.py:120 code.debug-enabled
 api/views.py:121 code.debug-enabled
+api/views.py:124 code.path-traversal
+api/views.py:125 code.path-traversal
