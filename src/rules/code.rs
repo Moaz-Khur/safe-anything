@@ -980,7 +980,7 @@ pub static RULES: &[Rule] = &[
         "code.ssrf",
         High,
         php,
-        r"\b(?:file_get_contents|curl_init|fopen)\s*\(\s*\$_(?:GET|POST|REQUEST)\b",
+        r"\b(?:file_get_contents|curl_init|fopen)\s*\(\s*\$_(?:GET|POST|REQUEST)\b|\bCURLOPT_URL\s*(?:,|=>)\s*\$_(?:GET|POST|REQUEST)\b",
         None,
         "The server fetches a URL taken from the request, so users can reach internal services (SSRF).",
         "Allow only known hosts, block private and link-local addresses, and never pass the raw URL through."
@@ -1561,7 +1561,7 @@ pub static RULES: &[Rule] = &[
         "code.sql-grant-all",
         Medium,
         sql,
-        r"(?i)\bGRANT\s+ALL(?:\s+PRIVILEGES)?\s+ON\s+\*\.\*|\b(?:CREATE|ALTER)\s+(?:USER|ROLE)\b[^;]*\bSUPERUSER\b",
+        r"(?i)\bGRANT\s+ALL(?:\s+PRIVILEGES)?\s+ON\s+\*\.\*|\b(?:CREATE|ALTER)\s+(?:USER|ROLE)\b[^;]*\bSUPERUSER\b|\bALTER\s+SERVER\s+ROLE\s+\[?sysadmin\]?\s+ADD\s+MEMBER\b|\bsp_addsrvrolemember\b[^;]*(?:,\s*|@rolename\s*=\s*)[\[']?sysadmin\b",
         None,
         "A database user gets every privilege on every database.",
         "Grant only the privileges the app needs on its own database."
