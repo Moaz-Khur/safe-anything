@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Code: `code.weak-hash` now also reports pycryptodome's `MD5.new(...)` / `SHA1.new(...)` and
+  crypto-js's `CryptoJS.MD5(...)` / `CryptoJS.SHA1(...)` (#579 by @Moaz-Khur).
 - Code: `code.open-redirect` now also reports Fastify's `reply.redirect(request.query...)` and Koa's
   `ctx.redirect(ctx.query...)` / `ctx.request.query` / `ctx.request.body` (#581 by @Moaz-Khur).
 - Code: `code.unsafe-deserialization` now also reports Jackson's `enableDefaultTyping()` and

@@ -126,6 +126,10 @@ web/app.js:21 code.ssrf
 web/app.js:23 code.tls-verify-off
 web/app.js:24 code.tls-verify-off
 web/app.js:25 code.weak-hash
+api/hash_libs.py:2 code.weak-hash
+api/hash_libs.py:3 code.weak-hash
+web/hash_libs.js:2 code.weak-hash
+web/hash_libs.js:3 code.weak-hash
 web/app.js:103 code.weak-hash
 web/app.js:104 code.weak-hash
 web/app.js:27 code.insecure-cookie
