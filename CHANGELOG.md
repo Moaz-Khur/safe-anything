@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Code: `code.unsafe-deserialization` now also reports Ruby's `Psych.load` and `Psych.unsafe_load`,
+  the same calls as `YAML.load` and `YAML.unsafe_load` (#571 by @Moaz-Khur).
 - MCP: `initialize` answers with a protocol version the server supports (`2025-06-18`,
   `2025-03-26` or `2024-11-05`) instead of echoing back whatever the client sent; an unknown
   or missing version gets `2025-06-18` (#492 by @anhnt256).

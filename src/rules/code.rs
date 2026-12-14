@@ -1400,7 +1400,7 @@ pub static RULES: &[Rule] = &[
         "code.unsafe-deserialization",
         High,
         rb,
-        r"\bMarshal\.load\s*\(|\bMarshal\.restore\s*\(|\bYAML\.load\s*\(|\bYAML\.unsafe_load\s*\(",
+        r"\bMarshal\.load\s*\(|\bMarshal\.restore\s*\(|\b(?:YAML|Psych)\.load\s*\(|\b(?:YAML|Psych)\.unsafe_load\s*\(",
         // No safe_load exception: the pattern never matches YAML.safe_load,
         // so keeping it here only let a safe call on the same line hide an
         // unsafe one. permitted_classes stays: YAML.load with an allow list
