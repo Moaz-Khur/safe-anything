@@ -594,7 +594,7 @@ pub static RULES: &[Rule] = &[
     secret!(
         "secret.twilio-api-key",
         Critical,
-        r"\bSK[0-9a-f]{32}\b",
+        r"(?:\\[nrt]|\b)(SK[0-9a-f]{32})\b",
         "A Twilio API key is written in the file."
     ),
     secret!(
@@ -1455,6 +1455,12 @@ mod tests {
                 "secret.databricks-token",
                 ["da", "pi", &"a3f91c07d5e284b6".repeat(2)].concat(),
                 ["da", "pi", "123"].concat(),
+                "a",
+            ),
+            (
+                "secret.twilio-api-key",
+                ["S", "K", &"a3f91c07d5e284b6".repeat(2)].concat(),
+                ["S", "K", "0123abcd"].concat(),
                 "a",
             ),
             (
