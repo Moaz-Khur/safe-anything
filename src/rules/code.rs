@@ -1515,7 +1515,9 @@ pub static RULES: &[Rule] = &[
         High,
         py,
         r"\byaml\.load\s*\(|\byaml\.load_all\s*\(",
-        Some(r"Loader\s*=\s*(?:yaml\.)?C?SafeLoader"),
+        Some(
+            r"Loader\s*=\s*(?:yaml\.)?C?SafeLoader|^[\w.]+\s*\(\s*(?:[^,()]|\([^()]*\))*,\s*(?:yaml\.)?C?SafeLoader\b"
+        ),
         DESER_MSG,
         DESER_FIX
     ),
