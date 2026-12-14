@@ -265,6 +265,8 @@ api/main.rs:19 code.jwt-none
 api/tls.rb:1 code.tls-verify-off
 api/tls.rb:3 code.tls-verify-off
 api/tls.rb:4 code.tls-verify-off
+api/cipher.rb:1 code.weak-cipher
+api/cipher.rb:2 code.weak-cipher
 api/views.py:48 code.tls-verify-off
 api/views.py:49 code.tls-verify-off
 api/views.py:50 code.tls-verify-off

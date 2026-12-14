@@ -1146,6 +1146,16 @@ pub static RULES: &[Rule] = &[
     // PHP: `openssl_encrypt` / `openssl_decrypt` (any case) with a DES, RC2 or RC4 method or any ECB
     // method, when the method is a literal: the second argument (the first one read as a unit, through
     // strings and one level of parentheses) or a named `cipher_algo:` argument.
+    // Ruby: `OpenSSL::Cipher.new("des-ede3-cbc")` or an ECB mode, like the PHP entry below.
+    rule!(
+        "code.weak-cipher",
+        Medium,
+        rb,
+        r#"\bOpenSSL::Cipher(?:::Cipher)?\.new\s*\(\s*['"](?i:(?:des|rc2|rc4|bf)[^'"]*|[^'"]*-ecb)['"]"#,
+        None,
+        "A weak cipher or ECB mode is used; ECB leaks patterns and DES/RC4 are broken.",
+        "Use AES-GCM or ChaCha20-Poly1305 with a random nonce."
+    ),
     rule!(
         "code.weak-cipher",
         Medium,
