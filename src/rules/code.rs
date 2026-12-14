@@ -1238,6 +1238,17 @@ pub static RULES: &[Rule] = &[
         "JWT signatures are not checked, so anyone can forge a token.",
         "Pass `true` as the verify argument to `JWT.decode` with the right key and a fixed algorithm."
     ),
+    // jsonwebtoken (Rust): turning the signature check off on a `Validation`, or the
+    // old `dangerous_insecure_decode` helpers, accept a token nobody signed.
+    rule!(
+        "code.jwt-none",
+        High,
+        rust,
+        r"\.\s*insecure_disable_signature_validation\s*\(|\bdangerous_insecure_decode(?:_with_validation)?\b",
+        None,
+        "JWT signatures are not checked, so anyone can forge a token.",
+        "Decode with the real key and `Validation::new` for the algorithm you sign with, and keep the signature check on."
+    ),
     rule!(
         "code.cors-wildcard",
         Low,

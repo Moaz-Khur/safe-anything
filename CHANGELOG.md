@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Code: `code.jwt-none` now has a Rust entry: jsonwebtoken's `insecure_disable_signature_validation()`
+  and `dangerous_insecure_decode` (#575 by @Moaz-Khur).
 - Code: `code.weak-cipher` now also reports crypto-js `CryptoJS.DES`, `CryptoJS.TripleDES`,
   `CryptoJS.RC4` and `CryptoJS.mode.ECB` (#588 by @Moaz-Khur).
 - Code: `code.unsafe-deserialization` now also reports `pandas.read_pickle`, `joblib.load`, and
