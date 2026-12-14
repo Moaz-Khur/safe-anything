@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Code: `code.unsafe-deserialization` now also reports Jackson's `enableDefaultTyping()` and
+  `LaissezFaireSubTypeValidator.instance`, which let the JSON pick any class (#570 by @Moaz-Khur).
 - Code: `code.weak-cipher` now also reports crypto-js `CryptoJS.DES`, `CryptoJS.TripleDES`,
   `CryptoJS.RC4` and `CryptoJS.mode.ECB` (#588 by @Moaz-Khur).
 - Code: `code.unsafe-deserialization` now also reports `pandas.read_pickle`, `joblib.load`, and

@@ -1501,7 +1501,7 @@ pub static RULES: &[Rule] = &[
         "code.unsafe-deserialization",
         High,
         jvm,
-        r"\bnew\s+ObjectInputStream\s*\(|\bXMLDecoder\s*\(",
+        r"\bnew\s+ObjectInputStream\s*\(|\bXMLDecoder\s*\(|\.\s*enableDefaultTyping\s*\(|\bLaissezFaireSubTypeValidator\s*\.\s*instance\b",
         None,
         DESER_MSG,
         DESER_FIX
