@@ -430,6 +430,17 @@ pub static RULES: &[Rule] = &[
         "A value is marked as safe HTML, so Rails will not escape it (XSS if it holds user input).",
         "Let Rails escape it, or sanitize it with the sanitize helper."
     ),
+    // Razor (`.cshtml`, `.razor`): `Html.Raw` writes its argument without HTML encoding.
+    // A string literal (`Html.Raw("&nbsp;")`, also `@"..."`) is fixed markup and stays quiet.
+    rule!(
+        "code.xss-raw-html",
+        Medium,
+        cs,
+        r#"\bHtml\.Raw\s*\(\s*(?:[^"'\s)@]|@[^"])"#,
+        None,
+        "A value is written with Html.Raw, so Razor will not encode it (XSS if it holds user input).",
+        "Let Razor encode it (`@Model.Value`), or sanitize the HTML with an allow-list sanitizer first."
+    ),
     rule!(
         "code.eval",
         High,
@@ -980,7 +991,7 @@ pub static RULES: &[Rule] = &[
         "code.ssrf",
         High,
         php,
-        r"\b(?:file_get_contents|curl_init|fopen)\s*\(\s*\$_(?:GET|POST|REQUEST)\b",
+        r"\b(?:file_get_contents|curl_init|fopen)\s*\(\s*\$_(?:GET|POST|REQUEST)\b|\bCURLOPT_URL\s*(?:,|=>)\s*\$_(?:GET|POST|REQUEST)\b",
         None,
         "The server fetches a URL taken from the request, so users can reach internal services (SSRF).",
         "Allow only known hosts, block private and link-local addresses, and never pass the raw URL through."
@@ -1238,6 +1249,17 @@ pub static RULES: &[Rule] = &[
         "JWT signatures are not checked, so anyone can forge a token.",
         "Pass `true` as the verify argument to `JWT.decode` with the right key and a fixed algorithm."
     ),
+    // jsonwebtoken (Rust): turning the signature check off on a `Validation`, or the
+    // old `dangerous_insecure_decode` helpers, accept a token nobody signed.
+    rule!(
+        "code.jwt-none",
+        High,
+        rust,
+        r"\.\s*insecure_disable_signature_validation\s*\(|\bdangerous_insecure_decode(?:_with_validation)?\b",
+        None,
+        "JWT signatures are not checked, so anyone can forge a token.",
+        "Decode with the real key and `Validation::new` for the algorithm you sign with, and keep the signature check on."
+    ),
     rule!(
         "code.cors-wildcard",
         Low,
@@ -1362,7 +1384,7 @@ pub static RULES: &[Rule] = &[
         "code.debug-enabled",
         Medium,
         py,
-        r"\.run\([^)]*\bdebug\s*=\s*True",
+        r"\.run\([^)]*\bdebug\s*=\s*True|\brun_simple\s*\([^)]*\buse_debugger\s*=\s*True\b|\bDebuggedApplication\s*\((?:[^)]*\bevalex\s*=\s*True\b|[^,()]*,\s*True\b)",
         None,
         "The app runs in debug mode; the debugger can run code and leaks internals.",
         "Turn debug off outside local development (read it from the environment)."
@@ -1550,7 +1572,7 @@ pub static RULES: &[Rule] = &[
         "code.sql-grant-all",
         Medium,
         sql,
-        r"(?i)\bGRANT\s+ALL(?:\s+PRIVILEGES)?\s+ON\s+\*\.\*|\b(?:CREATE|ALTER)\s+(?:USER|ROLE)\b[^;]*\bSUPERUSER\b",
+        r"(?i)\bGRANT\s+ALL(?:\s+PRIVILEGES)?\s+ON\s+\*\.\*|\b(?:CREATE|ALTER)\s+(?:USER|ROLE)\b[^;]*\bSUPERUSER\b|\bALTER\s+SERVER\s+ROLE\s+\[?sysadmin\]?\s+ADD\s+MEMBER\b|\bsp_addsrvrolemember\b[^;]*(?:,\s*|@rolename\s*=\s*)[\[']?sysadmin\b",
         None,
         "A database user gets every privilege on every database.",
         "Grant only the privileges the app needs on its own database."
