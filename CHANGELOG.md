@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Code: `code.unsafe-deserialization` now also reports Kotlin's `ObjectInputStream(input)`, written
+  without `new`, and the fully qualified `java.io.ObjectInputStream(...)` (#563 by @Moaz-Khur).
 - Code: `code.open-redirect` now also reports Fastify's `reply.redirect(request.query...)` and Koa's
   `ctx.redirect(ctx.query...)` / `ctx.request.query` / `ctx.request.body` (#581 by @Moaz-Khur).
 - Code: `code.unsafe-deserialization` now also reports Jackson's `enableDefaultTyping()` and
