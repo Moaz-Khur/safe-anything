@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Code: `code.weak-hash` now also reports Java's Apache Commons Codec `DigestUtils.md5`, `md5Hex`,
+  `sha1` and `sha1Hex`, and Guava's `Hashing.md5()` and `Hashing.sha1()` (#567 by @Moaz-Khur).
 - MCP: `initialize` answers with a protocol version the server supports (`2025-06-18`,
   `2025-03-26` or `2024-11-05`) instead of echoing back whatever the client sent; an unknown
   or missing version gets `2025-06-18` (#492 by @anhnt256).

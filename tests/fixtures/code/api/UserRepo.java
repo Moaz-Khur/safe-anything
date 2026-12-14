@@ -21,3 +21,7 @@ MessageDigest lower = MessageDigest.getInstance("md5");
 MessageDigest sha256 = MessageDigest.getInstance("SHA-256");
 ResponseCookie.from("sid", value).httpOnly(false).build();
 ResponseCookie.from("sid", value).httpOnly(true).secure(true).build();
+String h = DigestUtils.md5Hex(password);
+HashCode g = Hashing.sha1().hashString(name, UTF_8);
+String s = DigestUtils.sha256Hex(password);
+HashCode t = Hashing.sha256().hashString(name, UTF_8);
