@@ -1413,7 +1413,7 @@ pub static RULES: &[Rule] = &[
         "code.unsafe-deserialization",
         High,
         cs,
-        r"\bBinaryFormatter\b|\bNetDataContractSerializer\b|TypeNameHandling\.(?:All|Auto|Objects)",
+        r"\b(?:Binary|Soap|Los|ObjectState)Formatter\b|\bNetDataContractSerializer\b|TypeNameHandling\.(?:All|Auto|Objects)",
         None,
         DESER_MSG,
         DESER_FIX
