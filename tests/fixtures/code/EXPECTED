@@ -467,6 +467,8 @@ web/timers.js:1 code.eval
 web/timers.js:2 code.eval
 web/timers.js:3 code.eval
 web/app.js:116 code.eval
+web/app.js:122 code.path-traversal
+web/app.js:123 code.path-traversal
 web/Profile.cshtml:1 code.xss-raw-html
 web/app.js:119 code.open-redirect
 web/app.js:120 code.open-redirect
