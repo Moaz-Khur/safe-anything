@@ -18,3 +18,10 @@ let safe = Sha256::digest(data);
 validation.insecure_disable_signature_validation();
 let unchecked = jsonwebtoken::dangerous_insecure_decode::<Claims>(token);
 let checked = decode::<Claims>(token, &key, &Validation::new(Algorithm::HS256));
+let out = Command::new("sh")
+    .arg("-c")
+    .arg(&user_cmd)
+    .output();
+let deploy = Command::new("sh")
+    .arg("deploy.sh")
+    .output();

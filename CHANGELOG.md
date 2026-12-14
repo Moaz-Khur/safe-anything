@@ -6,6 +6,8 @@
   `ctx.redirect(ctx.query...)` / `ctx.request.query` / `ctx.request.body` (#581 by @Moaz-Khur).
 - Code: `code.unsafe-deserialization` now also reports Jackson's `enableDefaultTyping()` and
   `LaissezFaireSubTypeValidator.instance`, which let the JSON pick any class (#570 by @Moaz-Khur).
+- Code: `code.command-injection` in Rust now also reads a `Command::new("sh")` chain whose `-c`
+  argument is on a later line (#564 by @Moaz-Khur).
 - Code: `code.debug-enabled` now also reports the Werkzeug debugger turned on with
   `run_simple(..., use_debugger=True)` or `DebuggedApplication(app, evalex=True)` (#584 by @Moaz-Khur).
 - Code: `code.xss-raw-html` now has a Razor entry: `Html.Raw(...)` with anything but a string literal
