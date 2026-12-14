@@ -55,11 +55,13 @@ pub fn is_agent_file(f: &FileInfo) -> bool {
         || f.under(".claude/skills/")
         || f.under(".claude/hooks/")
         || f.under(".cursor/rules/")
+        || f.under(".cursor/commands/")
         || f.under(".gemini/commands/")
         // Cline reads `.clinerules` as one file or as a folder of rule files.
         || f.name == ".clinerules"
         || f.under(".clinerules/")
         || f.under(".windsurf/rules/")
+        || f.under(".windsurf/workflows/")
         || (f.under(".github/instructions/") && f.name.ends_with(".instructions.md"))
         || (f.under(".github/prompts/") && f.name.ends_with(".prompt.md"))
         || f.under(".roo/rules/")
