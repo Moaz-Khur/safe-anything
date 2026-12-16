@@ -8,6 +8,10 @@
   `LaissezFaireSubTypeValidator.instance`, which let the JSON pick any class (#570 by @Moaz-Khur).
 - Code: `code.path-traversal` in Python now also reports a path built from a string joined with `+`
   to a request value, or an f-string with a `{request.` hole (#582 by @Moaz-Khur).
+- Code: `code.weak-hash` now also reports .NET's static `MD5.HashData`, `SHA1.HashData` and their
+  `HashDataAsync` forms (#566 by @Moaz-Khur).
+- Code: `code.command-injection` in Rust now also reads a `Command::new("sh")` chain whose `-c`
+  argument is on a later line (#564 by @Moaz-Khur).
 - Code: `code.debug-enabled` now also reports the Werkzeug debugger turned on with
   `run_simple(..., use_debugger=True)` or `DebuggedApplication(app, evalex=True)` (#584 by @Moaz-Khur).
 - Code: `code.xss-raw-html` now has a Razor entry: `Html.Raw(...)` with anything but a string literal
@@ -16,6 +20,10 @@
   and `dangerous_insecure_decode` (#575 by @Moaz-Khur).
 - Code: `code.ssrf` now also reports a PHP request value set as cURL's `CURLOPT_URL`, through
   `curl_setopt` or `curl_setopt_array` (#572 by @Moaz-Khur).
+- Agent: Cursor commands (`.cursor/commands/`) and Windsurf workflows (`.windsurf/workflows/`) are now
+  read as agent files (#597 by @Moaz-Khur).
+- Code: `code.sql-injection` in Rust now also reads `format!` queries passed to `sql_query`, `query_row`,
+  `execute_batch`, `simple_query` and `batch_execute` (#565 by @Moaz-Khur).
 - Code: `code.sql-grant-all` now also reports SQL Server logins added to the `sysadmin` server
   role, through `ALTER SERVER ROLE sysadmin ADD MEMBER` or `sp_addsrvrolemember`, which grants
   every privilege on the server. Other server roles and `DROP MEMBER` stay quiet (#601 by @jay23606).
