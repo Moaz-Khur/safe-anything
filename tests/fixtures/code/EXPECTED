@@ -17,6 +17,7 @@ api/Session.java:2 code.insecure-random
 api/Session.kt:7 code.unsafe-deserialization
 api/Session.kt:8 code.unsafe-deserialization
 api/Session.kt:9 code.unsafe-deserialization
+api/Session.kt:14 code.unsafe-deserialization
 api/UserRepo.java:10 code.insecure-cookie
 api/UserRepo.java:22 code.insecure-cookie
 api/UserRepo.java:24 code.tls-verify-off

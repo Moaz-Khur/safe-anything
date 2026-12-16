@@ -10,3 +10,6 @@ fun readSession(input: InputStream): Any? {
     val c = HardenedObjectInputStream(input).readObject()
     return a ?: b ?: c
 }
+fun readAgain(input: InputStream) = input.use {
+    ObjectInputStream(it).readObject()
+}
