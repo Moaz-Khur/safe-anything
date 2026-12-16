@@ -741,7 +741,7 @@ pub static RULES: &[Rule] = &[
         High,
         rust,
         concat!(
-            r#"\b(?:query|query_as|query_scalar|execute|prepare)\s*(?:::<[^>]*>\s*)?\(\s*&?\s*format!\(\s*r?#*"\s*"#,
+            r#"\b(?:query|query_as|query_scalar|execute|prepare|sql_query|query_row|execute_batch|simple_query|batch_execute)\s*(?:::<[^>]*>\s*)?\(\s*&?\s*format!\(\s*r?#*"\s*"#,
             kw!(dq!(multiline), esc_ws!())
         ),
         None,
